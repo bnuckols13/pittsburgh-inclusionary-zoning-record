@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix — Pittsburgh Inclusionary Zoning, in charts</title>
+<style>
+  :root{
+    --plane:#f9f9f7; --surface:#fcfcfb;
+    --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
+    --blue:#2a78d6; --blue-lt:#86b6ef; --aqua:#1baf7a; --yellow:#eda100;
+    --red:#e34948; --orange:#eb6834;
+    --max:52rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --plane:#0d0d0d; --surface:#1a1a19;
+      --ink:#fff; --ink2:#c3c2b7; --muted:#898781;
+      --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+      --blue:#3987e5; --blue-lt:#184f95; --aqua:#199e70; --yellow:#c98500;
+      --red:#e66767; --orange:#d95926;
+    }
+  }
+  :root[data-theme="dark"]{
+    --plane:#0d0d0d; --surface:#1a1a19; --ink:#fff; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10);
+    --blue:#3987e5; --blue-lt:#184f95; --aqua:#199e70; --yellow:#c98500; --red:#e66767; --orange:#d95926;
+  }
+  :root[data-theme="light"]{
+    --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10);
+    --blue:#2a78d6; --blue-lt:#86b6ef; --aqua:#1baf7a; --yellow:#eda100; --red:#e34948; --orange:#eb6834;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--ink);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:2.4rem 1.2rem 4rem}
+  header p.kick{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .4rem}
+  h1{font-size:1.7rem;line-height:1.15;margin:0 0 .5rem;font-weight:700}
+  .sub{color:var(--ink2);max-width:40rem}
+  .card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;
+    padding:1.3rem 1.3rem 1.1rem;margin:1.5rem 0}
+  .card h2{font-size:1.08rem;margin:0 0 .15rem}
+  .card p.note{color:var(--ink2);font-size:.9rem;margin:.2rem 0 1rem}
+  .card p.src{color:var(--muted);font-size:.78rem;margin:.9rem 0 0}
+  figure{margin:0}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .lab{fill:var(--ink);font-size:13px}
+  .lab2{fill:var(--ink2);font-size:12px}
+  .val{fill:var(--ink);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+  .ax{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+  .legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.7rem 0 0;font-size:.82rem;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem}
+  .tile{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:.9rem}
+  .tile .n{font-size:1.9rem;font-weight:700;line-height:1;letter-spacing:-.01em}
+  .tile .k{color:var(--ink2);font-size:.82rem;margin-top:.35rem}
+  .duel{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:640px){.duel{grid-template-columns:1fr}}
+  .col h3{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .5rem}
+  .col.op h3{color:var(--orange)} .col.su h3{color:var(--blue)}
+  .claim{border-left:3px solid var(--ring);padding:.1rem 0 .1rem .7rem;margin:0 0 .7rem}
+  .claim b{font-weight:600} .claim .who{color:var(--muted);font-size:.78rem;display:block;margin-top:.15rem}
+  .spine{background:var(--surface);border:1px dashed var(--axis);border-radius:10px;padding:.9rem 1rem;margin:1rem 0 0}
+  .spine b{color:var(--ink)}
+  .toggle{position:fixed;top:.7rem;right:.7rem;background:var(--surface);border:1px solid var(--ring);
+    color:var(--ink2);border-radius:999px;padding:.3rem .7rem;font-size:.75rem;cursor:pointer}
+  a{color:var(--blue)}
+  @media print{.toggle{display:none}.card,.tile{break-inside:avoid}}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement,d=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',d?'light':'dark')">◐ theme</button>
+<div class="wrap">
+<header>
+  <p class="kick">Appendix · Data visualization</p>
+  <h1>Six years of inclusionary zoning, in the numbers no one had compiled</h1>
+  <p class="sub">A companion to the reproducible dataset in <code>02-data/</code>. Every figure below traces to a hashed source in <code>01-sources-archive/</code>; run <code>python 03-harness/check.py</code> to confirm it. Charts render in light and dark.</p>
+</header>
+
+<!-- 1. The disaggregation -->
+<section class="card">
+  <h2>What the mandate has actually delivered</h2>
+  <p class="note">The dueling claims blur four different things. Only the first can be lived in today; certainty falls from left to right.</p>
+  <figure>
+  <svg viewBox="0 0 640 232" role="img" aria-label="Affordable units by stage: 35 completed, 16 under construction, 100-plus proposed pipeline, and 3 projects downsized to avoid the trigger.">
+    <!-- gridlines at 0,25,50,75,100 -->
+    <g class="ax">
+      <line x1="230" y1="18" x2="230" y2="186" stroke="var(--axis)"/>
+      <line x1="320" y1="18" x2="320" y2="186" stroke="var(--grid)"/>
+      <line x1="410" y1="18" x2="410" y2="186" stroke="var(--grid)"/>
+      <line x1="500" y1="18" x2="500" y2="186" stroke="var(--grid)"/>
+      <line x1="590" y1="18" x2="590" y2="186" stroke="var(--grid)"/>
+      <text x="230" y="204" text-anchor="middle">0</text>
+      <text x="320" y="204" text-anchor="middle">25</text>
+      <text x="410" y="204" text-anchor="middle">50</text>
+      <text x="500" y="204" text-anchor="middle">75</text>
+      <text x="590" y="204" text-anchor="middle">100</text>
+      <text x="410" y="224" text-anchor="middle" fill="var(--ink2)">affordable units</text>
+    </g>
+    <!-- rows: y=34,72,110,148 ; bar h=22 ; x0=230 ; 3.6px/unit -->
+    <g>
+      <text class="lab" x="222" y="49" text-anchor="end">Completed (IZ)</text>
+      <rect x="230" y="34" width="126" height="22" rx="4" fill="var(--blue)"/>
+      <text class="val" x="364" y="49">35</text>
+
+      <text class="lab" x="222" y="87" text-anchor="end">Under construction</text>
+      <rect x="230" y="72" width="57.6" height="22" rx="4" fill="var(--aqua)"/>
+      <text class="val" x="295.6" y="87">16</text>
+
+      <text class="lab" x="222" y="125" text-anchor="end">Proposed pipeline</text>
+      <rect x="230" y="110" width="360" height="22" rx="4" fill="var(--yellow)"/>
+      <text class="val" x="598" y="125">100+</text>
+
+      <text class="lab" x="222" y="163" text-anchor="end">Downsized to dodge</text>
+      <rect x="230" y="148" width="3" height="22" rx="1.5" fill="var(--red)"/>
+      <text class="val" x="240" y="163">0 <tspan class="lab2">(3 projects, 19 units each)</tspan></text>
+    </g>
+  </svg>
+  </figure>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--blue)"></i>occupiable now</span>
+    <span><i class="sw" style="background:var(--aqua)"></i>being built</span>
+    <span><i class="sw" style="background:var(--yellow)"></i>claimed, not itemized</span>
+    <span><i class="sw" style="background:var(--red)"></i>avoided the trigger</span>
+  </div>
+  <p class="src">Source: <code>02-data/iz_projects.csv</code>, compiled from the Pro-Housing Pittsburgh study (Jan 2025), Walnut Capital materials, and Boykowycz's Sept 10, 2025 hearing testimony. The gap between 35 built and a 100+ pipeline claim is the data vacuum the story reports.</p>
+</section>
+
+<!-- 2. Coverage 4 -> 90 -->
+<section class="card">
+  <h2>From four neighborhoods to nearly the whole city</h2>
+  <p class="note">The pilot covers Lawrenceville, Bloomfield, Polish Hill and Oakland. The proposal extends the same rules to 90 neighborhoods, excepting parts of Downtown.</p>
+  <figure>
+  <svg viewBox="0 0 640 120" role="img" aria-label="Neighborhoods covered: 4 now, 90 under the proposal.">
+    <g class="ax">
+      <text x="220" y="34" text-anchor="end" class="lab">Now</text>
+      <text x="220" y="82" text-anchor="end" class="lab">Proposed</text>
+    </g>
+    <!-- x0=230, 4px/unit, max 90 -->
+    <rect x="230" y="20" width="16" height="22" rx="4" fill="var(--blue-lt)"/>
+    <text class="val" x="254" y="35">4</text>
+    <rect x="230" y="68" width="360" height="22" rx="4" fill="var(--blue)"/>
+    <text class="val" x="598" y="83">90</text>
+  </svg>
+  </figure>
+  <p class="src">Source: <code>02-data/iz_parameters.csv</code> (published story, Sept 10, 2025).</p>
+</section>
+
+<!-- 3. Policy parameters -->
+<section class="card">
+  <h2>The rules, in six numbers</h2>
+  <div class="tiles">
+    <div class="tile"><div class="n">20</div><div class="k">minimum units to trigger the requirement</div></div>
+    <div class="tile"><div class="n">10%</div><div class="k">of units must be affordable</div></div>
+    <div class="tile"><div class="n">$37,600</div><div class="k">income to qualify (50% AMI, individual)</div></div>
+    <div class="tile"><div class="n">35</div><div class="k">years units must stay affordable</div></div>
+    <div class="tile"><div class="n">4 → 90</div><div class="k">neighborhoods covered, now to proposed</div></div>
+    <div class="tile"><div class="n">5</div><div class="k">council votes needed to pass</div></div>
+  </div>
+  <p class="src">Source: <code>02-data/iz_parameters.csv</code>. The $37,600 figure is the published number; an earlier draft's $28,500 does not appear anywhere in this record.</p>
+</section>
+
+<!-- 4. Speaker tally -->
+<section class="card">
+  <h2>Who came to the hearing</h2>
+  <p class="note">Nearly 100 signed up; 70 testified over four hours; about 25 rallied outside first.</p>
+  <figure>
+  <svg viewBox="0 0 640 132" role="img" aria-label="Of 70 who testified, 40 spoke in favor and 30 in opposition.">
+    <g class="ax">
+      <text x="220" y="34" text-anchor="end" class="lab">In favor</text>
+      <text x="220" y="82" text-anchor="end" class="lab">Opposed</text>
+    </g>
+    <!-- x0=230, 8.9px/unit, max 40 -> 356 -->
+    <rect x="230" y="20" width="356" height="22" rx="4" fill="var(--blue)"/>
+    <text class="val" x="594" y="35">40</text>
+    <rect x="230" y="68" width="267" height="22" rx="4" fill="var(--orange)"/>
+    <text class="val" x="505" y="83">30</text>
+    <text class="lab2" x="230" y="116">97 signed up · 70 testified · ~25 at the rally outside</text>
+  </svg>
+  </figure>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--blue)"></i>favor</span>
+    <span><i class="sw" style="background:var(--orange)"></i>oppose</span>
+  </div>
+  <p class="src">Source: <code>02-data/hearing_tally.csv</code> (published story). The January 2025 Planning Commission meeting drew about 100 speakers across 11 hours.</p>
+</section>
+
+<!-- 5. Construction pre/post (diverging) -->
+<section class="card">
+  <h2>The opposition's central exhibit</h2>
+  <p class="note">Pro-Housing Pittsburgh's per-year construction change, before versus after February 2019. Lawrenceville has the mandate; the two controls do not. The study states this result is <b>not statistically significant</b> — the citywide sample is 103 projects.</p>
+  <figure>
+  <svg viewBox="0 0 640 176" role="img" aria-label="Yearly construction change: Lawrenceville down 30 percent, Strip District up 36 percent, South Side Flats up 18 percent.">
+    <!-- center axis at x=340 ; 4px per % ; rows y=28,76,124 -->
+    <g class="ax">
+      <line x1="340" y1="14" x2="340" y2="150" stroke="var(--axis)"/>
+      <text x="340" y="168" text-anchor="middle" fill="var(--ink2)">0%</text>
+      <text x="200" y="168" text-anchor="middle">−30%</text>
+      <text x="480" y="168" text-anchor="middle">+36%</text>
+    </g>
+    <!-- Lawrenceville -30 -> left 120px -->
+    <text class="lab" x="200" y="24" text-anchor="middle">Lawrenceville · IZ</text>
+    <rect x="220" y="28" width="120" height="22" rx="4" fill="var(--red)"/>
+    <text class="val" x="212" y="43" text-anchor="end">−30%</text>
+    <!-- Strip +36 -> right 144px -->
+    <text class="lab" x="430" y="72" text-anchor="middle">Strip District · no IZ</text>
+    <rect x="340" y="76" width="144" height="22" rx="4" fill="var(--blue)"/>
+    <text class="val" x="492" y="91">+36%</text>
+    <!-- South Side +18 -> right 72px -->
+    <text class="lab" x="394" y="120" text-anchor="middle">South Side Flats · no IZ</text>
+    <rect x="340" y="124" width="72" height="22" rx="4" fill="var(--blue)"/>
+    <text class="val" x="420" y="139">+18%</text>
+  </svg>
+  </figure>
+  <p class="src">Source: <code>02-data/neighborhood_construction.csv</code>, from Billings &amp; Vatz, "The Effects of Inclusionary Zoning on New Housing Construction in Pittsburgh" (Jan 27, 2025), Table 2. Read alongside the study's own caveat and the Controller's memo.</p>
+</section>
+
+<!-- 6. Dueling evidence -->
+<section class="card">
+  <h2>The same six years, read two ways</h2>
+  <p class="note">Each claim below resolves to an archived source in <code>02-data/contested_claims.csv</code>. The verdict states what the document supports and where it stops.</p>
+  <div class="duel">
+    <div class="col op">
+      <h3>Opposition</h3>
+      <div class="claim"><b>Construction fell 30% in Lawrenceville.</b> Accurate to the study's table; the study calls it not significant.<span class="who">David Vatz · Pro-Housing Pittsburgh</span></div>
+      <div class="claim"><b>Fewer than 40 affordable units created.</b> A count of completed units only. The ledger puts it at 35.<span class="who">David Vatz · Pro-Housing Pittsburgh</span></div>
+      <div class="claim"><b>Three projects downsized to 19 units to dodge the trigger.</b> Documented with addresses and plan dates.<span class="who">Pro-Housing Pittsburgh</span></div>
+      <div class="claim"><b>Banks won't lend under IZ.</b> Attributed to Charland; no financing document was provided.<span class="who">Councilman Bob Charland</span></div>
+    </div>
+    <div class="col su">
+      <h3>Support</h3>
+      <div class="claim"><b>Measure IZ at application, not completion.</b> A 5-year policy shows ~2 years of completions. The opposition study concedes it counts completions.<span class="who">Dave Breingan · Lawrenceville United</span></div>
+      <div class="claim"><b>The Caroline: 16 affordable of 159; 100+ in the Oakland pipeline.</b> The Caroline is corroborated; the pipeline total is testimony, not itemized.<span class="who">Andrea Boykowycz · Oakland PDC</span></div>
+      <div class="claim"><b>IZ prevents displacement and builds wealth.</b> Directly contested by the study's exploratory appendix; both sides ask for more study.<span class="who">Druta Bhatt · PCRG</span></div>
+    </div>
+  </div>
+  <div class="spine">
+    <b>The spine.</b> City Controller Rachael Heisler told council that neither side has definitive proof, given limited data. The opposition study concedes the same in its own caveats. The dispute is not arithmetic. It is which units count.
+  </div>
+  <p class="src">Source: <code>02-data/contested_claims.csv</code> and <code>FACT-CHECK.md</code>.</p>
+</section>
+
+<p style="color:var(--muted);font-size:.8rem;margin-top:1.6rem">
+Reporter: Brian Nuckols · Outlet: Public Source · Story published Sept 10, 2025.
+Data CC BY 4.0 · code MIT · every number reproduces from the archive via <code>03-harness/check.py</code>.
+</p>
+</div>
+</body>
+</html>

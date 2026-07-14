@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Inclusionary Zoning Record — a reproducible portfolio piece</title>
+<style>
+  :root{--plane:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#42413e;--muted:#898781;
+    --ring:rgba(11,11,11,.10);--blue:#2a78d6;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948;--max:44rem}
+  @media (prefers-color-scheme:dark){:root{--plane:#0d0d0d;--surface:#161615;--ink:#f4f3ee;--ink2:#c3c2b7;
+    --muted:#898781;--ring:rgba(255,255,255,.12);--blue:#3987e5;--aqua:#199e70;--yellow:#c98500;--red:#e66767}}
+  :root[data-theme=dark]{--plane:#0d0d0d;--surface:#161615;--ink:#f4f3ee;--ink2:#c3c2b7;--ring:rgba(255,255,255,.12);--blue:#3987e5;--aqua:#199e70;--yellow:#c98500;--red:#e66767}
+  :root[data-theme=light]{--plane:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#42413e;--ring:rgba(11,11,11,.10);--blue:#2a78d6;--aqua:#1baf7a;--yellow:#eda100;--red:#e34948}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--ink);
+    font:17px/1.62 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:3rem 1.3rem 5rem}
+  .kick{font:600 .78rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
+  h1{font:700 2.15rem/1.12 Georgia,serif;margin:0 0 .7rem;letter-spacing:-.01em}
+  .dek{font-size:1.15rem;color:var(--ink2);margin:0 0 1.4rem}
+  .byline{font:.85rem/1.4 system-ui,sans-serif;color:var(--muted);border-top:1px solid var(--ring);
+    border-bottom:1px solid var(--ring);padding:.7rem 0;margin:0 0 2rem}
+  .byline a{color:var(--blue)}
+  p{margin:0 0 1.15rem}
+  .lead{font-size:1.16rem}
+  h2{font:700 1.32rem/1.2 Georgia,serif;margin:2.5rem 0 .8rem}
+  .pull{font-size:1.28rem;line-height:1.35;color:var(--ink);border-left:3px solid var(--blue);
+    padding:.2rem 0 .2rem 1.1rem;margin:1.8rem 0}
+  figure{margin:2rem 0;background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:1.2rem}
+  figure svg{display:block;width:100%;height:auto;overflow:visible}
+  figcaption{font:.82rem/1.5 system-ui,sans-serif;color:var(--muted);margin-top:.8rem}
+  .lab{fill:var(--ink);font:13px system-ui,sans-serif}
+  .lab2{fill:var(--ink2);font:11px system-ui,sans-serif}
+  .val{fill:var(--ink);font:700 13px system-ui,sans-serif}
+  .ax{fill:var(--muted);font:11px system-ui,sans-serif}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:2rem 0}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+  .cta{display:block;background:var(--surface);border:1px solid var(--ring);border-radius:10px;
+    padding:.9rem 1rem;text-decoration:none;color:var(--ink)}
+  .cta .t{font:700 .98rem/1.2 system-ui,sans-serif}
+  .cta .d{font:.82rem/1.4 system-ui,sans-serif;color:var(--ink2);margin-top:.2rem}
+  code{font-size:.88em;background:color-mix(in srgb,var(--muted) 16%,transparent);padding:.05em .35em;border-radius:4px}
+  pre{background:var(--surface);border:1px solid var(--ring);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;
+    font:.82rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+  .toggle{position:fixed;top:.7rem;right:.7rem;background:var(--surface);border:1px solid var(--ring);
+    color:var(--ink2);border-radius:999px;padding:.3rem .7rem;font:.72rem system-ui,sans-serif;cursor:pointer}
+  .end{font:.82rem/1.5 system-ui,sans-serif;color:var(--muted);margin-top:2.5rem;border-top:1px solid var(--ring);padding-top:1rem}
+  a{color:var(--blue)}
+  @media print{.toggle{display:none}}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement,d=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',d?'light':'dark')">◐ theme</button>
+<div class="wrap">
+  <p class="kick">A reproducible portfolio piece · Memory Hole / Hesitation Media</p>
+  <h1>The units nobody counted</h1>
+  <p class="dek">Pittsburgh has argued about inclusionary zoning for six years without agreeing on how many affordable units it has produced. This is the record, rebuilt so anyone can check it.</p>
+  <p class="byline">Reporting by <strong>Brian Nuckols</strong> for <a href="https://www.publicsource.org/pittsburgh-debates-gainey-inclusionary-zoning-proposal/">Public Source</a>. Story published September 10, 2025. Dataset, archive, and code released here under CC BY 4.0 and MIT.</p>
+
+  <p class="lead">Seventy people testified for four hours the Wednesday Pittsburgh City Council took up Mayor Ed Gainey's plan to require affordable apartments in new buildings across the city. Forty spoke for it, thirty against, and both sides told council the data was on their side. Six years into the experiment they were arguing about, the city had never published the one number that would settle it: how many affordable units inclusionary zoning has actually built.</p>
+
+  <p>That absence is the story. It is also what this piece repairs. Where the hearing produced a claim and its opposite, the record below produces a project-by-project ledger, each row traced to a document a reader can open and a hash a reader can check.</p>
+
+  <div class="pull">The dispute is not arithmetic. It is which units count.</div>
+
+  <h2>What the mandate has delivered</h2>
+  <p>The policy requires developments of 20 or more units to set aside 10% as affordable, held there for 35 years, for households at half the area median income, about $37,600 for an individual. It covers four neighborhoods now. The proposal would extend it to ninety.</p>
+  <p>Counting the affordable units it has produced depends entirely on where the counting stops. One completed market-rate project in Lawrenceville, Arsenal 201 Phase II, set aside 35 units. The Caroline, rising in Oakland, will add 16 more when it opens. Advocates point past both figures to a pipeline of a hundred or more. Opponents point at three projects quietly redrawn to 19 units, one below the line that would have triggered the rule at all.</p>
+
+  <figure>
+  <svg viewBox="0 0 620 210" role="img" aria-label="Affordable units by stage: 35 completed, 16 under construction, 100-plus proposed pipeline, and three projects downsized to avoid the requirement.">
+    <g class="ax">
+      <line x1="215" y1="14" x2="215" y2="170" stroke="var(--muted)" stroke-opacity=".5"/>
+      <text x="215" y="190" text-anchor="middle">0</text>
+      <text x="395" y="190" text-anchor="middle">50</text>
+      <text x="575" y="190" text-anchor="middle">100</text>
+    </g>
+    <text class="lab" x="207" y="33" text-anchor="end">Completed</text>
+    <rect x="215" y="18" width="126" height="22" rx="4" fill="var(--blue)"/><text class="val" x="349" y="33">35</text>
+    <text class="lab" x="207" y="71" text-anchor="end">Under construction</text>
+    <rect x="215" y="56" width="57.6" height="22" rx="4" fill="var(--aqua)"/><text class="val" x="280.6" y="71">16</text>
+    <text class="lab" x="207" y="109" text-anchor="end">Proposed pipeline</text>
+    <rect x="215" y="94" width="360" height="22" rx="4" fill="var(--yellow)"/><text class="val" x="575" y="109" text-anchor="end" fill="var(--ink)" dx="-6">100+</text>
+    <text class="lab" x="207" y="147" text-anchor="end">Downsized to dodge</text>
+    <rect x="215" y="132" width="3" height="22" rx="1.5" fill="var(--red)"/>
+    <text class="val" x="225" y="147">0 <tspan class="lab2">(3 projects at 19 units)</tspan></text>
+  </svg>
+  <figcaption>Affordable units the mandate has produced, by stage. Only the first bar can be lived in today. Compiled in <code>02-data/iz_projects.csv</code> from the Pro-Housing Pittsburgh study, Walnut Capital materials, and hearing testimony. Full charts in the <a href="../appendix-dataviz/index.html">data appendix</a>.</figcaption>
+  </figure>
+
+  <p>Thirty-five built, a hundred promised, three erased. The distance between those numbers is the argument, and no official count spans it.</p>
+
+  <h2>The evidence both sides brought</h2>
+  <p>Pro-Housing Pittsburgh, the group leading the opposition, ran a difference-in-differences study of building permits and found construction in Lawrenceville falling 30% after the rule took effect while two comparison neighborhoods rose. The study says, in its own text, that the result is not statistically significant; the citywide sample is 103 completed projects since 2012. Its author, David Vatz, told council the program had produced <em>"less than 40 units."</em> The ledger puts the completed, mandate-attributable figure at 35, which is accurate, and which counts only what is finished.</p>
+  <p>Lawrenceville United and the Pittsburgh Community Reinvestment Group answered that a five-year-old policy shows only two years of completions, because large buildings take two to three years to open. Measured at the zoning application instead of the ribbon-cutting, they argued, the pipeline is real. Oakland's development director, Andrea Boykowycz, named five projects she said would deliver more than a hundred affordable units. Two are named in the record; three are not.</p>
+  <p>City Controller Rachael Heisler had already told council what the reporting confirms: with the data this thin, neither side has definitive proof. The opposition's own study concedes as much in its caveats. Each claim in the story, and the document behind it, is laid out in <a href="../FACT-CHECK.md">the fact-check ledger</a>.</p>
+
+  <h2>How this was reported</h2>
+  <p>Eight people sat for recorded interviews, from the YIMBY founder to the swing-vote councilmember to the Oakland development director, and their positions are mapped in <a href="../05-sources/index.html">the source index</a>. Four studies and memos, the ones both sides cite, are archived here as captured files, each fixed by a SHA-256 fingerprint so a later reader can prove the document has not moved under the citation.</p>
+
+  <div class="cards">
+    <a class="cta" href="../appendix-dataviz/index.html"><div class="t">Data appendix →</div><div class="d">Six charts: the units delivered, the 4-to-90 expansion, the dueling evidence, the hearing tally.</div></a>
+    <a class="cta" href="../05-sources/index.html"><div class="t">Source index →</div><div class="d">Eight interviews, four hearing voices, the documentary bench, each with the claim it carries.</div></a>
+    <a class="cta" href="../FACT-CHECK.md"><div class="t">Fact-check ledger →</div><div class="d">Every contested figure, traced to what its source actually says.</div></a>
+    <a class="cta" href="../spreadsheet/Pittsburgh-IZ-Record.xlsx"><div class="t">The spreadsheet →</div><div class="d">The whole dataset in one workbook: projects, parameters, claims, sources.</div></a>
+  </div>
+
+  <h2>Check it yourself</h2>
+  <p>Nothing here asks for trust. Clone the repository and run one command; it re-hashes every archived source, confirms every claim resolves to one of them, and recomputes the affordable-units tally from the ledger. No network, no credentials.</p>
+  <pre>python 03-harness/check.py</pre>
+  <p>If it prints TRUSTED, the numbers in this piece are the numbers in the documents. The reporter is not part of the guarantee.</p>
+
+  <p class="pull">A city that cannot say how much housing its housing policy built will vote on expanding it anyway, and the vote will turn on a councilmember's read of a financing gap no one has measured either.</p>
+
+  <p class="end">Portfolio piece for the Newsworks Lab enterprise-journalist application and a reusable template for building a project-level accountability dataset when the agency will not. Repository: <code>pittsburgh-inclusionary-zoning-record</code>. Reporter: Brian Nuckols · Public Source. See <a href="../PORTABILITY.md">PORTABILITY.md</a> to re-run the method on another policy.</p>
+</div>
+</body>
+</html>
