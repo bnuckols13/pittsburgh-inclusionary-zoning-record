@@ -1,0 +1,4 @@
+neighborhood,iz_status,pre_units,pre_projects,post_units,post_projects,pre_units_per_year,post_units_per_year,pct_change_per_year,source_id
+Lawrenceville,IZ (2019),677,9,378,2,94,66,-30,prohousing-iz-study
+Strip District,no IZ (control),805,5,880,7,112,152,36,prohousing-iz-study
+South Side Flats,no IZ (control),612,6,574,3,85,100,18,prohousing-iz-study

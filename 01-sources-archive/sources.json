@@ -1,0 +1,121 @@
+{
+  "investigation": "Pittsburgh Inclusionary Zoning Record",
+  "reporter": "Brian Nuckols",
+  "outlet": "Public Source",
+  "story": {
+    "headline": "Gainey inclusionary zoning plan gets hearing, with vote possible this month",
+    "published": "2025-09-10",
+    "url": "https://www.publicsource.org/pittsburgh-debates-gainey-inclusionary-zoning-proposal/"
+  },
+  "note": "Single source of truth. Add or change a source HERE first, then re-run the harness. MANIFEST.md, PROVENANCE.md and CHAIN-OF-CUSTODY.md are generated from this file plus the captured bytes; never hand-edit them.",
+  "sources": [
+    {
+      "id": "story-published",
+      "title": "Gainey inclusionary zoning plan gets hearing, with vote possible this month",
+      "publisher": "Public Source",
+      "url": "https://www.publicsource.org/pittsburgh-debates-gainey-inclusionary-zoning-proposal/",
+      "path": "raw/story-published.html",
+      "type": "html",
+      "supports": "The published story of record: policy parameters, hearing tally, and the sourced testimony behind the contested claims"
+    },
+    {
+      "id": "hna-2022",
+      "title": "Pittsburgh Housing Needs Assessment, Final Report (Jan 31, 2022)",
+      "publisher": "City of Pittsburgh / Engage",
+      "url": "https://hdp-us-prod-app-pgh-engage-files.s3.us-west-2.amazonaws.com/3516/9765/4629/Pittsburgh_HNA_Final_Report_01312022_1.pdf",
+      "path": "raw/hna-2022.pdf",
+      "type": "pdf",
+      "supports": "8,000-unit affordable-housing shortage; rising median rents"
+    },
+    {
+      "id": "prohousing-iz-study",
+      "title": "The Effects of Inclusionary Zoning on New 20+ Unit Housing Projects in Pittsburgh (Jan 27, 2025)",
+      "publisher": "Pro-Housing Pittsburgh (Vatz & Billings)",
+      "url": "https://static1.squarespace.com/static/650f13d9346acc5fd50cea6c/t/679784e30f280254e88f8479/1737983204111/The_Effects_of_Inclusionary_Zoning_on_New_20__Unit_Housing_Projects_in_Pittsburgh+-+01272025.pdf",
+      "path": "raw/prohousing-iz-study.pdf",
+      "type": "pdf",
+      "supports": "OPPOSITION claim: construction dropped 30% in Lawrenceville; fewer than 40 units created"
+    },
+    {
+      "id": "lu-iz-report",
+      "title": "Inclusionary Zoning Report (defense of the policy)",
+      "publisher": "Lawrenceville United (Breingan et al.)",
+      "url": "https://static1.squarespace.com/static/5cbf18e30490790d47a089a2/t/6798e41b1f96da4fc56a9389/1738073122332/IZ+Report.pdf",
+      "path": "raw/lu-iz-report.pdf",
+      "type": "pdf",
+      "supports": "SUPPORT claim: measure IZ at zoning application, not completion; 2-3 year build lag; pipeline"
+    },
+    {
+      "id": "walnut-caroline",
+      "title": "Coming Soon: The Caroline at University Commons",
+      "publisher": "Walnut Capital",
+      "url": "https://www.walnutcapital.com/blog/coming-soon-the-caroline-at-university-commons",
+      "path": "raw/walnut-caroline.html",
+      "type": "html",
+      "supports": "The Caroline: 16 affordable units of 159 total, Oakland, under construction"
+    },
+    {
+      "id": "walnut-university-commons",
+      "title": "University Commons (McKee Place) property page",
+      "publisher": "Walnut Capital",
+      "url": "https://www.walnutcapital.com/properties/university-commons",
+      "path": "raw/walnut-university-commons.html",
+      "type": "html",
+      "supports": "McKee Place / University Commons project triggering IZ, Oakland"
+    },
+    {
+      "id": "ps-pc-endorse-2025",
+      "title": "Inclusionary zoning: Planning Commission votes to endorse citywide expansion",
+      "publisher": "Public Source",
+      "url": "https://www.publicsource.org/inclusionary-zoning-pittsburgh-city-planning-commission-votes-council-mayor-gainey/",
+      "path": "raw/ps-pc-endorse-2025.html",
+      "type": "html",
+      "supports": "Jan 28 2025 Planning Commission endorsement (11-hour meeting); Controller Heisler memo: neither side has definitive proof"
+    },
+    {
+      "id": "ps-2019-pilot",
+      "title": "City Council signals support of inclusionary zoning after Lawrenceville residents push for passage",
+      "publisher": "Public Source",
+      "url": "https://www.publicsource.org/city-council-signals-support-of-inclusionary-zoning-after-lawrenceville-residents-push-for-its-passage-at-hearing/",
+      "path": "raw/ps-2019-pilot.html",
+      "type": "html",
+      "supports": "2019 Lawrenceville pilot begins"
+    },
+    {
+      "id": "ps-2021-permanent",
+      "title": "Lawrenceville inclusionary zoning made permanent",
+      "publisher": "Public Source",
+      "url": "https://www.publicsource.org/lawrenceville-inclusionary-zoning-gainey-pittsburgh-peduto-affordable-housing/",
+      "path": "raw/ps-2021-permanent.html",
+      "type": "html",
+      "supports": "2021 pilot made permanent"
+    },
+    {
+      "id": "ps-2024-gainey-proposal",
+      "title": "Mayor Gainey announces citywide zoning amendments",
+      "publisher": "Public Source",
+      "url": "https://www.publicsource.org/pittsburgh-mayor-gainey-zoning-amendments-inclusionary-affordable-housing/",
+      "path": "raw/ps-2024-gainey-proposal.html",
+      "type": "html",
+      "supports": "Sept 2024 Gainey citywide expansion proposal"
+    },
+    {
+      "id": "wesa-strassburger-2025",
+      "title": "Lot size, inclusionary zoning on the table (Strassburger on the record)",
+      "publisher": "WESA",
+      "url": "https://www.wesa.fm/politics-government/2025-04-30/lot-size-inclusionary-zoning-pittsburgh",
+      "path": "raw/wesa-strassburger-2025.html",
+      "type": "html",
+      "supports": "Strassburger public-record comments that she will work on IZ (the swing vote)"
+    },
+    {
+      "id": "bamp-suit",
+      "title": "Legal battle underway over inclusionary zoning affordable housing requirements",
+      "publisher": "WPXI",
+      "url": "https://www.wpxi.com/news/local/legal-battle-underway-over-inclusionary-zoning-affordable-housing-requirements-pittsburgh/YCCLLWGOVJBIDDW7GFWVICIZRA/",
+      "path": "raw/bamp-suit.html",
+      "type": "html",
+      "supports": "Builders Association of Metropolitan Pittsburgh 2022 lawsuit (alleged unconstitutional taking)"
+    }
+  ]
+}

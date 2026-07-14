@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+~$*
+
+# Working pulls from Google Drive (the story doc, outline, notes). Not part of the
+# public evidence archive; the archive lives in 01-sources-archive/raw/ with hashes.
+_source-pull/
+
+# Quarantined bad captures (bot-challenge pages, error pages). The rejection is recorded
+# in the chain of custody; the bytes are kept locally for inspection, not archived.
+*.rejected

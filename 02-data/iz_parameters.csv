@@ -1,0 +1,11 @@
+parameter,value,unit,note,source_id
+Minimum development size triggering IZ,20,units,"New residential developments of 20 units or more",story-published
+Required affordable share,10,percent,"10% of units must be deed-restricted affordable",story-published
+Renter income limit,50,percent_AMI,"For-rent affordable units: households at or below 50% of Area Median Income ($37,600 for an individual)",story-published
+Renter income limit (dollars),37600,dollars_individual,"50% AMI for an individual, per the published story",story-published
+Buyer income limit,80,percent_AMI,"For-sale affordable units: eligible households up to 80% AMI (initial sale priced for a household at 70% AMI)",prohousing-iz-study
+Affordability term,35,years,"Units must remain affordable for 35 years",story-published
+Neighborhoods currently covered,4,neighborhoods,"Lawrenceville, Bloomfield, Polish Hill, Oakland",story-published
+Neighborhoods under citywide proposal,90,neighborhoods,"Citywide expansion, except parts of Downtown",story-published
+Council votes needed to pass,5,votes,"Gainey's proposal needs five council votes",story-published
+LERTA tax abatement,250000,dollars_per_year,"Up to $250K/yr for up to 10 years to offset the cost of mandated affordable units (NPV ~$1.75M at 7%)",prohousing-iz-study
