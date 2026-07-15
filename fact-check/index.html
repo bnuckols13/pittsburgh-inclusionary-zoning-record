@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fact-check — Pittsburgh Inclusionary Zoning Record</title>
+<style>
+  :root{
+    --plane:#f4f3ef;--surface:#fcfcfb;--surface2:#f7f6f2;
+    --ink:#12110f;--ink2:#4a4843;--muted:#8a887f;
+    --ring:rgba(17,17,15,.11);--ring2:rgba(17,17,15,.06);
+    --blue:#2a78d6;--orange:#c85a2a;--gray:#7d7b73;
+    --ok:#0b8a4d;--caution:#b8801a;--contested:#b5502a;--spine:#5b4b8a;
+    --max:60rem;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --plane:#0e0e0c;--surface:#1a1a17;--surface2:#201f1b;
+    --ink:#f4f2ea;--ink2:#c3c2b7;--muted:#8a887f;
+    --ring:rgba(255,255,255,.13);--ring2:rgba(255,255,255,.06);
+    --blue:#5a9bef;--orange:#e08a5a;--gray:#a5a39a;
+    --ok:#37b978;--caution:#e0b34a;--contested:#e08a5a;--spine:#a99ff0;
+  }}
+  :root[data-theme=dark]{--plane:#0e0e0c;--surface:#1a1a17;--surface2:#201f1b;--ink:#f4f2ea;--ink2:#c3c2b7;--muted:#8a887f;--ring:rgba(255,255,255,.13);--ring2:rgba(255,255,255,.06);--blue:#5a9bef;--orange:#e08a5a;--gray:#a5a39a;--ok:#37b978;--caution:#e0b34a;--contested:#e08a5a;--spine:#a99ff0}
+  :root[data-theme=light]{--plane:#f4f3ef;--surface:#fcfcfb;--surface2:#f7f6f2;--ink:#12110f;--ink2:#4a4843;--muted:#8a887f;--ring:rgba(17,17,15,.11);--ring2:rgba(17,17,15,.06);--blue:#2a78d6;--orange:#c85a2a;--gray:#7d7b73;--ok:#0b8a4d;--caution:#b8801a;--contested:#b5502a;--spine:#5b4b8a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--ink);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:2.4rem 1.1rem 5rem}
+  a{color:var(--blue)}
+  .kick{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 .4rem}
+  h1{font-size:1.7rem;line-height:1.14;margin:0 0 .5rem;letter-spacing:-.01em}
+  .lede{color:var(--ink2);max-width:44rem;margin:0 0 1.4rem}
+  .backlink{font-size:.85rem;margin:0 0 1.6rem}
+  /* spine */
+  .spine-box{background:var(--surface);border:1px solid var(--ring);border-left:4px solid var(--spine);
+    border-radius:10px;padding:1rem 1.2rem;margin:0 0 1.3rem}
+  .spine-box b{color:var(--spine)}
+  /* reconciliations */
+  h2{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1.8rem 0 .7rem}
+  .recon{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin-bottom:.6rem}
+  @media(max-width:680px){.recon{grid-template-columns:1fr}}
+  .rc{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:.85rem .95rem}
+  .rc .h{font-weight:700;font-size:.92rem;margin-bottom:.25rem}
+  .rc .b{font-size:.85rem;color:var(--ink2)}
+  .rc .num{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+  /* controls */
+  .controls{position:sticky;top:0;z-index:5;background:var(--plane);padding:.7rem 0 .6rem;margin-bottom:.3rem;
+    border-bottom:1px solid var(--ring2)}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.55rem}
+  .chip{border:1px solid var(--ring);background:var(--surface);color:var(--ink2);border-radius:999px;
+    padding:.32rem .8rem;font:600 .82rem/1 system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+  .chip[aria-pressed=true]{background:var(--ink);color:var(--plane);border-color:var(--ink)}
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+  .chip.op .dot{background:var(--orange)} .chip.su .dot{background:var(--blue)}
+  .chip.ne .dot{background:var(--gray)} .chip.co .dot{background:var(--gray)}
+  .searchrow{display:flex;gap:.5rem;align-items:center}
+  .searchrow input{flex:1;background:var(--surface);border:1px solid var(--ring);border-radius:8px;
+    padding:.5rem .7rem;color:var(--ink);font:.9rem system-ui,sans-serif}
+  .count{font-size:.8rem;color:var(--muted);white-space:nowrap}
+  /* cards */
+  .list{margin-top:1rem;display:flex;flex-direction:column;gap:.65rem}
+  .card{background:var(--surface);border:1px solid var(--ring);border-radius:11px;overflow:hidden}
+  .card.spine{border-color:var(--spine)}
+  .head{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:start;
+    padding:.9rem 1rem;cursor:pointer}
+  .side{font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;font-weight:800;
+    padding:.28rem .5rem;border-radius:6px;white-space:nowrap;margin-top:.1rem}
+  .side.op{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+  .side.su{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+  .side.ne,.side.co{background:color-mix(in srgb,var(--gray) 20%,transparent);color:var(--ink2)}
+  .claim{font-weight:600;line-height:1.4}
+  .who{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+  .verdict{font-size:.72rem;font-weight:700;text-align:right;white-space:nowrap;padding-top:.15rem}
+  .v-ok{color:var(--ok)} .v-caution{color:var(--caution)} .v-contested{color:var(--contested)} .v-spine{color:var(--spine)}
+  .chev{color:var(--muted);transition:transform .15s;font-size:.9rem;margin-top:.15rem}
+  .card.open .chev{transform:rotate(90deg)}
+  .body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--ring2)}
+  .card.open .body{display:block}
+  .body .label{font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:.9rem 0 .3rem}
+  .body .says{color:var(--ink);background:var(--surface2);border-radius:8px;padding:.7rem .85rem;font-size:.92rem}
+  .body .verd{color:var(--ink2);font-size:.9rem;margin-top:.5rem}
+  .srclinks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
+  .srclinks a{font:600 .8rem/1 system-ui,sans-serif;text-decoration:none;border:1px solid var(--ring);
+    border-radius:7px;padding:.42rem .7rem;color:var(--ink);background:var(--surface2);display:inline-flex;gap:.35rem;align-items:center}
+  .srclinks a:hover{border-color:var(--blue);color:var(--blue)}
+  .srclinks .arch{color:var(--muted)}
+  .empty{color:var(--muted);text-align:center;padding:2rem;display:none}
+  .verify{background:var(--surface);border:1px solid var(--ring);border-radius:10px;padding:1rem 1.2rem;margin-top:1.6rem;font-size:.9rem}
+  .verify code{background:var(--surface2);padding:.12rem .4rem;border-radius:5px;font-size:.85em}
+  .foot{color:var(--muted);font-size:.8rem;margin-top:1.6rem;border-top:1px solid var(--ring2);padding-top:1rem}
+  .toggle{position:fixed;top:.7rem;right:.7rem;background:var(--surface);border:1px solid var(--ring);
+    color:var(--ink2);border-radius:999px;padding:.3rem .7rem;font:.72rem system-ui,sans-serif;cursor:pointer;z-index:9}
+  .exp{background:none;border:0;color:var(--blue);font:600 .8rem system-ui,sans-serif;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="var r=document.documentElement,d=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',d?'light':'dark')">◐ theme</button>
+<div class="wrap">
+  <p class="kick">Fact-check · the contested-evidence ledger</p>
+  <h1>Every disputed number, traced to what its source actually says</h1>
+  <p class="lede">Thirteen claims from the inclusionary-zoning hearing, each mapped to the document behind it, what that document supports, and where it stops. Filter by side, search the text, and open any claim for its verdict and a direct link to both the original source and the archived, hashed copy.</p>
+  <p class="backlink"><a href="../site/index.html">← Back to the story</a> · <a href="../index.html">package home</a> · <a href="../FACT-CHECK.md">plain-text version</a></p>
+
+  <div class="spine-box">
+    <b>The spine.</b> Six years in, the two sides read the same permits and reach opposite conclusions, and the City Controller told council that neither side has definitive proof. The dispute is not arithmetic. It is which units count: completions (35 built) or a pipeline whose usefulness cannot yet be observed (100+ claimed).
+  </div>
+
+  <h2>Three reconciliations</h2>
+  <div class="recon">
+    <div class="rc"><div class="h">The income threshold</div><div class="b">A draft said $28,500; the published story says <span class="num">$37,600</span> for an individual at 50% AMI. The published figure ships; the draft appears nowhere.</div></div>
+    <div class="rc"><div class="h">"Fewer than 40 units"</div><div class="b">Accurate as a count of <em>completions</em>: one finished IZ project delivered <span class="num">35</span> affordable units. It counts nothing under construction or proposed.</div></div>
+    <div class="rc"><div class="h">The 30% drop</div><div class="b">Real in the study's table, and <span class="num">not statistically significant</span> by the authors' own statement — a 103-project citywide sample.</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="chips" id="chips">
+      <button class="chip" data-side="all" aria-pressed="true">All <span class="count" id="cAll"></span></button>
+      <button class="chip op" data-side="oppose" aria-pressed="false"><span class="dot"></span>Opposition</button>
+      <button class="chip su" data-side="support" aria-pressed="false"><span class="dot"></span>Support</button>
+      <button class="chip ne" data-side="neutral" aria-pressed="false"><span class="dot"></span>Neutral</button>
+      <button class="chip co" data-side="context" aria-pressed="false"><span class="dot"></span>Context</button>
+    </div>
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search claims, sources, verdicts…" aria-label="Search claims">
+      <span class="count" id="count"></span>
+      <button class="exp" id="expandAll">Expand all</button>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty">No claims match that filter.</div>
+
+  <div class="verify">
+    <b>Check the work.</b> Every claim above resolves to a source archived and hashed in <code>01-sources-archive/</code>. From the package folder:
+    <br><code>python 03-harness/verify.py</code>
+    <br>It re-hashes each source and fails if any claim cites evidence that is not in the archive.
+  </div>
+  <p class="foot">Reporter: Brian Nuckols · Public Source · story published Sept 10, 2025. Machine-readable source: <code>02-data/contested_claims.csv</code>. Data CC BY 4.0.</p>
+</div>
+
+<script>
+const SRC = {
+  "hna-2022":{t:"2022 Housing Needs Assessment",u:"https://hdp-us-prod-app-pgh-engage-files.s3.us-west-2.amazonaws.com/3516/9765/4629/Pittsburgh_HNA_Final_Report_01312022_1.pdf",p:"../01-sources-archive/raw/hna-2022.pdf"},
+  "prohousing-iz-study":{t:"Pro-Housing Pittsburgh study (Billings & Vatz, Jan 2025)",u:"https://static1.squarespace.com/static/650f13d9346acc5fd50cea6c/t/679784e30f280254e88f8479/1737983204111/The_Effects_of_Inclusionary_Zoning_on_New_20__Unit_Housing_Projects_in_Pittsburgh+-+01272025.pdf",p:"../01-sources-archive/raw/prohousing-iz-study.pdf"},
+  "lu-iz-report":{t:"Lawrenceville United / PCRG IZ report",u:"https://static1.squarespace.com/static/5cbf18e30490790d47a089a2/t/6798e41b1f96da4fc56a9389/1738073122332/IZ+Report.pdf",p:"../01-sources-archive/raw/lu-iz-report.pdf"},
+  "walnut-caroline":{t:"Walnut Capital — The Caroline",u:"https://www.walnutcapital.com/blog/coming-soon-the-caroline-at-university-commons",p:"../01-sources-archive/raw/walnut-caroline.html"},
+  "ps-pc-endorse-2025":{t:"Public Source — Planning Commission endorsement (Jan 2025)",u:"https://www.publicsource.org/inclusionary-zoning-pittsburgh-city-planning-commission-votes-council-mayor-gainey/",p:"../01-sources-archive/raw/ps-pc-endorse-2025.html"},
+  "story-published":{t:"Public Source — the published IZ story",u:"https://www.publicsource.org/pittsburgh-debates-gainey-inclusionary-zoning-proposal/",p:"../01-sources-archive/raw/story-published.html"}
+};
+const CLAIMS = [
+  {id:"C5",side:"neutral",claim:"Neither side has definitive proof of IZ's effects, given limited data.",who:"City Controller Rachael Heisler (memo to council)",src:"ps-pc-endorse-2025",says:"Heisler's memo cautioned that data limits prevent a definitive finding either way. The opposition study independently concedes statistical non-significance and a 103-project citywide sample.",verdict:"Corroborated across the divide — the spine of the story.",tone:"spine",vlabel:"The data vacuum",spine:true},
+  {id:"C0",side:"context",claim:"Pittsburgh faces a shortage of about 8,000 affordable housing units.",who:"Planning Dept. / 2022 Housing Needs Assessment",src:"hna-2022",says:"The 2022 HNA (p.106) documents a shortage of 8,200 units for low-income households and 16,000 for moderate-income households.",verdict:"Accurate; the story rounds 8,200 to ~8,000.",tone:"ok",vlabel:"Accurate"},
+  {id:"C1",side:"oppose",claim:"New-housing construction in Lawrenceville dropped 30% after IZ took effect.",who:"David Vatz / Pro-Housing Pittsburgh",src:"prohousing-iz-study",says:"Table 2: Lawrenceville fell from 94 to 66 units/year (−30%) post-Feb 2019, while controls Strip District (+36%) and South Side Flats (+18%) rose. The study states the result is NOT statistically significant (103 completed 20+ unit projects citywide since 2012).",verdict:"Accurately reflects the study — which flags its own non-significance.",tone:"caution",vlabel:"Accurate, not significant"},
+  {id:"C2",side:"oppose",claim:"The program has created fewer than 40 affordable units.",who:"David Vatz / Pro-Housing Pittsburgh",src:"prohousing-iz-study",says:"One completed IZ-triggered market-rate project in Lawrenceville (Arsenal 201 Phase II) set aside 35 affordable units. Counts completed units only; excludes under-construction and proposed.",verdict:"Accurate as a count of completions (35). It counts only what is finished.",tone:"ok",vlabel:"Accurate (completions)"},
+  {id:"C12",side:"oppose",claim:"Developers downsized projects to 19 units to avoid the 20-unit IZ trigger (“bunching”).",who:"Pro-Housing Pittsburgh",src:"prohousing-iz-study",says:"Three specific addresses documented with plan changes: Industrial Commons (3809 Liberty Ave, 20→19), 3339 Ward St (20 in 2021 → 19 in 2023), 1226 Herron Ave (30 townhomes → 19).",verdict:"Documented with addresses and plan dates.",tone:"ok",vlabel:"Documented"},
+  {id:"C7",side:"oppose",claim:"IZ is a tax on new housing and an “abject failure.”",who:"Chris Beem (resident) / Pro-Housing Pittsburgh",src:"prohousing-iz-study",says:"The study models the 10% set-aside as a 5–7% revenue reduction, which under an assumed 1.75–2.5 supply elasticity implies a 7–16% drop in new supply.",verdict:"Rhetorical, resting on the study's modeled mechanism.",tone:"contested",vlabel:"Rhetorical / modeled"},
+  {id:"C8",side:"oppose",claim:"Banks won't lend on projects that can't clear a ~14% financing threshold under IZ.",who:"Councilman Bob Charland",src:"story-published",says:"Charland's interview explanation; no financing document quantifying the threshold was provided for review.",verdict:"Attributed to the source; unverified against a document.",tone:"caution",vlabel:"Attributed, unverified"},
+  {id:"C10",side:"oppose",claim:"Builders will build elsewhere (suburbs; Columbus, Cincinnati, Cleveland) and renters will pay via higher rents.",who:"David Vatz / Pro-Housing Pittsburgh",src:"prohousing-iz-study",says:"A projection extrapolated from supply-elasticity estimates; not an observed relocation or rent dataset.",verdict:"Projection, not observed.",tone:"caution",vlabel:"Projection"},
+  {id:"C3",side:"support",claim:"Measure IZ at the zoning-application stage, not completion; a 5-year policy shows only ~2 years of completions.",who:"Dave Breingan / Lawrenceville United",src:"lu-iz-report",says:"The LU/PCRG report argues completion-based counts understate IZ given the build lag. The opposition study concedes it relies on completions (a criticism attorney Bob Damewood also raised).",verdict:"A methodological dispute the opposition partly concedes. Unresolved.",tone:"contested",vlabel:"Unresolved dispute"},
+  {id:"C4",side:"support",claim:"The Caroline will deliver 16 affordable of 159; five Oakland pipeline projects would create 100+ affordable units.",who:"Andrea Boykowycz / Oakland PDC",src:"walnut-caroline",says:"Walnut Capital materials corroborate The Caroline as an Oakland project; the 16-of-159 split and the 5-project/100+ pipeline total come from Boykowycz's hearing testimony and are not itemized project-by-project in the public record.",verdict:"Caroline corroborated; pipeline total attributed to testimony.",tone:"caution",vlabel:"Partly corroborated"},
+  {id:"C6",side:"support",claim:"The data cited in this hearing has been largely debunked by Heisler's report.",who:"Emma Gamble / Lawrenceville United",src:"ps-pc-endorse-2025",says:"The Heisler memo faults the data on BOTH sides as inconclusive; it does not single out the opposition's data as debunked.",verdict:"Overstates the memo.",tone:"contested",vlabel:"Overstates the memo"},
+  {id:"C9",side:"support",claim:"Since 2020, more housing has been built inside the IZ overlay proportionally than outside it.",who:"Councilwoman Deb Gross (Council Post-Agenda 3/14/24)",src:"prohousing-iz-study",says:"Quoted and disputed in the opposition study, which reads the same permit data as showing the opposite (its Tables 2 and 4).",verdict:"Contested — the same data, read oppositely.",tone:"contested",vlabel:"Contested"},
+  {id:"C11",side:"support",claim:"IZ prevents displacement of low-income residents and correlates with intergenerational wealth-building.",who:"Druta Bhatt / PCRG and Emma Gamble / Lawrenceville United",src:"lu-iz-report",says:"The PCRG/LU case; the opposition study's Appendix B finds Lawrenceville's Black population share fell from 16% (2012) to 7% (2023) while a control neighborhood rose, cautioning the analysis is exploratory.",verdict:"Directly contested; both sides urge more study.",tone:"contested",vlabel:"Directly contested"}
+];
+const SIDE={oppose:"op",support:"su",neutral:"ne",context:"co"};
+const SLAB={oppose:"Opposition",support:"Support",neutral:"Neutral",context:"Context"};
+const list=document.getElementById('list'), empty=document.getElementById('empty'),
+      qEl=document.getElementById('q'), countEl=document.getElementById('count');
+let filter="all", query="";
+
+function render(){
+  list.innerHTML="";
+  const q=query.trim().toLowerCase();
+  let n=0;
+  CLAIMS.forEach(c=>{
+    if(filter!=="all" && c.side!==filter) return;
+    const hay=(c.claim+" "+c.who+" "+c.says+" "+c.verdict+" "+SRC[c.src].t).toLowerCase();
+    if(q && !hay.includes(q)) return;
+    n++;
+    const s=SRC[c.src];
+    const el=document.createElement('div');
+    el.className="card"+(c.spine?" spine":"");
+    el.innerHTML=`
+      <div class="head" role="button" tabindex="0" aria-expanded="false">
+        <span class="side ${SIDE[c.side]}">${SLAB[c.side]}</span>
+        <div><div class="claim">${c.claim}</div><div class="who">${c.who}</div></div>
+        <div style="text-align:right"><div class="verdict v-${c.tone}">${c.vlabel}</div></div>
+        <span class="chev">▸</span>
+      </div>
+      <div class="body">
+        <div class="label">What the source says</div>
+        <div class="says">${c.says}</div>
+        <div class="verd"><b>Verdict:</b> ${c.verdict}</div>
+        <div class="srclinks">
+          <a href="${s.u}" target="_blank" rel="noopener">Source: ${s.t} ↗</a>
+          <a class="arch" href="${s.p}" target="_blank" rel="noopener">Archived copy (hashed)</a>
+        </div>
+      </div>`;
+    const head=el.querySelector('.head');
+    const toggle=()=>{el.classList.toggle('open');head.setAttribute('aria-expanded',el.classList.contains('open'))};
+    head.addEventListener('click',toggle);
+    head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+    list.appendChild(el);
+  });
+  empty.style.display=n?"none":"block";
+  countEl.textContent=n+" of "+CLAIMS.length;
+}
+document.querySelectorAll('#chips .chip').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    filter=ch.dataset.side;
+    document.querySelectorAll('#chips .chip').forEach(x=>x.setAttribute('aria-pressed', x===ch));
+    render();
+  });
+});
+qEl.addEventListener('input',()=>{query=qEl.value;render()});
+let expanded=false;
+document.getElementById('expandAll').addEventListener('click',(e)=>{
+  expanded=!expanded;
+  document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('open',expanded);
+    c.querySelector('.head').setAttribute('aria-expanded',expanded)});
+  e.target.textContent=expanded?"Collapse all":"Expand all";
+});
+document.getElementById('cAll').textContent="("+CLAIMS.length+")";
+render();
+</script>
+</body>
+</html>

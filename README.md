@@ -30,7 +30,8 @@ No network, no credentials. If it prints TRUSTED, the numbers in the story are t
 | `site/index.html` | The reader-facing piece: the finding, the dataset, the dueling evidence, how to check. |
 | `appendix-dataviz/index.html` | Six charts, light and dark. |
 | `05-sources/index.html` | The human-sources index: eight interviews, the hearing voices, the documentary bench. |
-| `FACT-CHECK.md` | The contested-claims ledger in prose, with the three reconciliations. |
+| `fact-check/index.html` | The **interactive** contested-claims ledger: filter by side, search, expand any claim for its verdict and links to both the origin source and the archived, hashed copy. |
+| `FACT-CHECK.md` | The same ledger in prose, with the three reconciliations. |
 | `02-data/` | The dataset. `iz_projects.csv` is the original contribution; `contested_claims.csv` is the machine-readable fact-check. |
 | `01-sources-archive/` | Every captured source, its `.sha256` sidecar, and generated `MANIFEST.md` / `PROVENANCE.md`. |
 | `03-harness/` | `capture / build / verify / gate / check / generate_manifests / make_workbook`. |
